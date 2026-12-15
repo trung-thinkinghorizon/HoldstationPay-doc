@@ -18,27 +18,24 @@ KYC endpoints use the same Ed25519 signed-API scheme as the MID endpoints — `P
 | `phone`          | string         | Conditional | At least one of `email` or `phone` must be provided |
 | `address`        | string         | Yes      | Residential address |
 | `id_number`      | string         | Yes      | Identity document number |
-| `id_type`        | int enum       | Yes      | `1` = Citizen ID, `2` = Passport, `3` = Driver License |
+| `id_type`        | int enum       | Yes      | `1` = Citizen ID / Residence permit / National ID, `2` = Passport, `3` = Driver License |
 | `sex`            | int enum       | Yes      | `1` = Male, `2` = Female, `3` = Other |
 | `nationality`    | string         | Yes      | ISO 3166-1 **alpha-2** two-letter code, e.g. `VN`. Alpha-3 and full country names are not accepted. Must not be a [restricted country](/guides/partner-customer-kyc/restricted-countries). |
-| `date_of_issue`  | string         | Yes      | Identity document issue date, ISO `YYYY-MM-DD` |
-| `date_of_expiry` | string         | No       | Identity document expiry date, ISO `YYYY-MM-DD`. Omit when the document does not expire. |
+| `date_of_issue`  | string         | No      | Identity document issue date, ISO `YYYY-MM-DD`. Some countries, such as Malaysia, do not print one |
+| `date_of_expiry` | string         | Yes       | Identity document expiry date, ISO `YYYY-MM-DD` |
 | `id_front_img`   | object         | Yes      | Photo of the identity document front — see [Images](#images) |
-| `id_back_img`    | object         | Conditional | Required when `id_type` is `1` (Citizen ID) — see [Images](#images) |
+| `id_back_img`    | object         | Conditional | Required when `id_type` is `1` (Citizen ID / Residence permit / National ID) — see [Images](#images) |
 | `selfie_img`     | object         | Yes      | Selfie photo of the customer — see [Images](#images) |
 
 <Note>
   All fields marked **Yes** are mandatory. Two fields are conditional:
 
   - `email` / `phone` — at least one of the two must be provided, but you don't need both.
-  - `id_back_img` — required when `id_type` is `1` (Citizen ID). A passport (`2`) or driver license (`3`) does not need a back image.
+  - `id_back_img` — required when `id_type` is `1` (Citizen ID / Residence permit / National ID). A passport (`2`) or driver license (`3`) does not need a back image.
 
   A create is rejected with `MISSING_REQUIRED_FIELD` if a required field is empty (or, for `id_type` / `sex`, left unspecified / `0`).
 </Note>
 
-<Warning>
-  Holdstation Pay configures the **required set per partner**, so a field marked optional here may still be mandatory for your account. Contact Holdstation to confirm which apply to you.
-</Warning>
 
 ## Images
 
@@ -48,9 +45,9 @@ Images are **mandatory**, not optional:
 |-------|---------------|
 | `id_front_img` | Always |
 | `selfie_img` | Always |
-| `id_back_img` | Only when `id_type` is `1` (Citizen ID) |
+| `id_back_img` | Only when `id_type` is `1` (Citizen ID / Residence permit / National ID) |
 
-A Citizen ID submission therefore carries all three images; a passport or driver license carries two.
+A Citizen ID / Residence permit / National ID submission therefore carries all three images; a passport or driver license carries two.
 
 ### Image object
 
@@ -85,7 +82,7 @@ Responses return stored metadata only — `file_ref`, `content_type`, and `size`
 The mandatory rule above applies to **create**. On update, an image field you **omit is left as it was stored** — an update never clears an image, so the record keeps satisfying the requirement without you re-uploading. Sending one replaces the stored image, and the old one is deleted. There is no way to remove an image without replacing it.
 
 <Note>
-  If you change `id_type` to `1` on a record that has no stored `id_back_img`, send `id_back_img` in that same update — the record would otherwise be a Citizen ID without a back image.
+  If you change `id_type` to `1` on a record that has no stored `id_back_img`, send `id_back_img` in that same update — the record would otherwise be a type `1` document without a back image.
 </Note>
 
 ### Limits

@@ -31,7 +31,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 ## Body Parameters
 
 <Note>
-  At least one of `email` or `phone` must be provided. `id_back_img` is required only when `id_type` is `1` (Citizen ID). `date_of_expiry` is optional. Every other body field is mandatory, including `id_front_img` and `selfie_img`.
+  At least one of `email` or `phone` must be provided. `id_back_img` is required only when `id_type` is `1` (Citizen ID / Residence permit / National ID). `date_of_expiry` is optional. Every other body field is mandatory, including `id_front_img` and `selfie_img`.
 </Note>
 
 <ParamField body="name" type="string" required>
@@ -59,7 +59,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 </ParamField>
 
 <ParamField body="id_type" type="integer" required>
-  `1` = Citizen ID, `2` = Passport, `3` = Driver License.
+  `1` = Citizen ID / Residence permit / National ID, `2` = Passport, `3` = Driver License.
 </ParamField>
 
 <ParamField body="sex" type="integer" required>
@@ -70,12 +70,12 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
   Nationality as an ISO 3166-1 **alpha-2** two-letter code, e.g. `VN`. Alpha-3 (`VNM`) and full country names are not accepted.
 </ParamField>
 
-<ParamField body="date_of_issue" type="string" required>
-  Identity document issue date in ISO `YYYY-MM-DD` format.
+<ParamField body="date_of_issue" type="string">
+  Identity document issue date, ISO `YYYY-MM-DD`. Optional — some countries, such as Malaysia, do not print an issue date.
 </ParamField>
 
 <ParamField body="date_of_expiry" type="string" required>
-  Optional. Identity document expiry date in ISO `YYYY-MM-DD` format. Omit when the document does not expire.
+  Identity document expiry date, ISO `YYYY-MM-DD`.
 </ParamField>
 
 <ParamField body="id_front_img" type="object" required>
@@ -83,7 +83,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 </ParamField>
 
 <ParamField body="id_back_img" type="object">
-  Photo of the identity document back. **Required when `id_type` is `1`** (Citizen ID); not required for `2` (Passport) or `3` (Driver License). Same shape as `id_front_img`.
+  Photo of the identity document back. **Required when `id_type` is `1`** (Citizen ID / Residence permit / National ID); not required for `2` (Passport) or `3` (Driver License). Same shape as `id_front_img`.
 </ParamField>
 
 <ParamField body="selfie_img" type="object" required>
@@ -91,7 +91,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 </ParamField>
 
 <Note>
-  `id_front_img` and `selfie_img` are required on create, as is `id_back_img` when `id_type` is `1` (Citizen ID). **On update, an image you omit is left as it was stored** — an update never clears an image; sending one replaces the stored image and deletes the old one. Each is `content_type` (`image/jpeg`, `image/png`, or `image/heic`; **PDF is not accepted**) plus base64 `data`. There is no `filename`: the stored name comes from the field, so `selfie_img` is stored as `selfie_img.jpg`. Each image is capped at **10 MB decoded** and the whole body at **32 MB encoded**. See [Images](/guides/partner-customer-kyc/kyc-management#images).
+  `id_front_img` and `selfie_img` are required on create, as is `id_back_img` when `id_type` is `1` (Citizen ID / Residence permit / National ID). **On update, an image you omit is left as it was stored** — an update never clears an image; sending one replaces the stored image and deletes the old one. Each is `content_type` (`image/jpeg`, `image/png`, or `image/heic`; **PDF is not accepted**) plus base64 `data`. There is no `filename`: the stored name comes from the field, so `selfie_img` is stored as `selfie_img.jpg`. Each image is capped at **10 MB decoded** and the whole body at **32 MB encoded**. See [Images](/guides/partner-customer-kyc/kyc-management#images).
 </Note>
 
 <RequestExample>
