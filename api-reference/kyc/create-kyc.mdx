@@ -31,7 +31,7 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 ## Body Parameters
 
 <Note>
-  At least one of `email` or `phone` must be provided. `id_back_img` is required only when `id_type` is `1` (Citizen ID / Residence permit / National ID). `date_of_expiry` is optional. Every other body field is mandatory, including `id_front_img` and `selfie_img`.
+  `phone` is only required if Holdstation Pay has approved phone collection for your account. `id_back_img` is required only when `id_type` is `1` (Citizen ID / Residence permit / National ID). `date_of_issue` is optional. Every other body field is mandatory, including `email`, `id_front_img` and `selfie_img`.
 </Note>
 
 <ParamField body="name" type="string" required>
@@ -43,11 +43,12 @@ See the [Partner Customer KYC guide](/guides/partner-customer-kyc/overview) for 
 </ParamField>
 
 <ParamField body="email" type="string" required>
-  Email. Required if `phone` is not provided.
+  Email address.
 </ParamField>
 
-<ParamField body="phone" type="string" required>
-  Phone number. Required if `email` is not provided.
+<ParamField body="phone" type="string">
+  Phone number. Optional by default — required only if Holdstation Pay has approved phone
+  collection for your account.
 </ParamField>
 
 <ParamField body="address" type="string" required>

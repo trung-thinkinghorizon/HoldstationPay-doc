@@ -14,8 +14,8 @@ KYC endpoints use the same Ed25519 signed-API scheme as the MID endpoints — `P
 | `id`             | string (path)  | Yes      | Partner-provided unique id for this customer; this is the `kyc_id` used on orders |
 | `name`           | string         | Yes      | Full name |
 | `dob`            | string         | Yes      | Customer date of birth, ISO `YYYY-MM-DD` |
-| `email`          | string         | Conditional | At least one of `email` or `phone` must be provided |
-| `phone`          | string         | Conditional | At least one of `email` or `phone` must be provided |
+| `email`          | string         | Yes      | Email address |
+| `phone`          | string         | Conditional | Required only if Holdstation Pay has approved phone collection for your account |
 | `address`        | string         | Yes      | Residential address |
 | `id_number`      | string         | Yes      | Identity document number |
 | `id_type`        | int enum       | Yes      | `1` = Citizen ID / Residence permit / National ID, `2` = Passport, `3` = Driver License |
@@ -30,7 +30,8 @@ KYC endpoints use the same Ed25519 signed-API scheme as the MID endpoints — `P
 <Note>
   All fields marked **Yes** are mandatory. Two fields are conditional:
 
-  - `email` / `phone` — at least one of the two must be provided, but you don't need both.
+  - `phone` — optional by default. It becomes mandatory only once Holdstation Pay has approved
+    phone collection for your account.
   - `id_back_img` — required when `id_type` is `1` (Citizen ID / Residence permit / National ID). A passport (`2`) or driver license (`3`) does not need a back image.
 
   A create is rejected with `MISSING_REQUIRED_FIELD` if a required field is empty (or, for `id_type` / `sex`, left unspecified / `0`).
